@@ -38,9 +38,7 @@ export default {
                             ) VALUES ($id, $date, $content, $isCollision) ON CONFLICT DO NOTHING`,
             ).run({
                 $id: alert.uuid,
-                $date: new Date(
-                    alert.active_period[0].start * 1000,
-                ).toISOString(),
+                $date: new Date().toISOString(),
                 $content: content,
                 $isCollision: result !== null,
             });
