@@ -23,7 +23,7 @@ export default {
                 alert.description_text.find((t) => t.language === "en")?.text ??
                 "";
 
-            const content = title + "\n\n" + description;
+            const content = [title.trim(), description.trim()].filter(e => !!e).join("\n\n")
 
             const result = content.match(
                 /train[- ]v(?:ers[eu]s|s?\.?)?[- ](?:auto|vehicle|car)/i,
