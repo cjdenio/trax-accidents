@@ -26,7 +26,9 @@ export default {
             const content = [title.trim(), description.trim()].filter(e => !!e).join("\n\n")
 
             const result = content.match(
-                /train[- ]v(?:ers[eu]s|s?\.?)?[- ](?:auto|vehicle|car)/i,
+                /(?:train|trax)[- ]v(?:ers[eu]s|s?\.?)?[- ](?:auto|vehicle|car)/i,
+            ) ?? content.match(
+                /(?:auto|vehicle|car)[- ]v(?:ers[eu]s|s?\.?)?[- ](?:train|trax)/i,
             );
 
             db.query(
