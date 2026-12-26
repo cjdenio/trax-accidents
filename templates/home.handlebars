@@ -97,6 +97,11 @@
       <div class="max-w-96 mx-auto flex justify-between">
         <canvas id="chart-by-month"></canvas>
       </div>
+
+      <div class="max-w-96 mx-auto text-center text-gray-400 mt-10">
+        <small class="block">{{ totalCollisions }} incidents recorded since {{ earliestDay }}</small>
+        <small class="block">Created by <a href="https://calebden.io" target="_blank" class="underline">Caleb Denio</a></small>
+      </div>
     </div>
 
     <script src="/chart.umd.min.js"></script>

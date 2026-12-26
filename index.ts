@@ -68,6 +68,7 @@ Bun.serve({
             const collisionsByWeekday = [0, 0, 0, 0, 0, 0, 0];
             const seenDays: Record<string, boolean> = {};
             const collisionsByMonth: Map<string, number> = new Map();
+            let totalCollisions = 0;
 
             if (allCollisions.length > 0) {
                 let month = startOfMonth(allCollisions[0].date, {
@@ -100,6 +101,7 @@ Bun.serve({
                         monthKey,
                         collisionsByMonth.get(monthKey)! + 1,
                     );
+                    totalCollisions++;
                     seenDays[collisionDay.toISOString()] = true;
                 }
 
@@ -136,6 +138,10 @@ Bun.serve({
                     collisionsByMonth: JSON.stringify([
                         ...collisionsByMonth.entries(),
                     ]),
+                    totalCollisions,
+                    earliestDay: format(allCollisions[0].date, "MMM y", {
+                        in: tz("America/Denver"),
+                    }),
                 }),
                 {
                     headers: { "Content-Type": "text/html" },
